@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A question for you 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#fff1f3;--bg2:#ffd9e0;--ink:#5a1a2b;--accent:#c2185b;--paper:#fffaf6;--paper-ink:#4a2330;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a0f19;--bg2:#4a1428;--ink:#ffd9e0;--accent:#ff6b8b;--paper:#3a1622;--paper-ink:#ffe8ec;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#2a0f19;--bg2:#4a1428;--ink:#ffd9e0;--accent:#ff6b8b;--paper:#3a1622;--paper-ink:#ffe8ec;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:'Cormorant Garamond',Georgia,serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));overflow-x:hidden;transition:background .8s}
+body.love{background:radial-gradient(circle at 50% 40%,#ff3b5c,#b0002a 80%)}
+.page{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;transition:opacity .9s,transform .9s}
+.hide{opacity:0;pointer-events:none;transform:scale(.96)}
+#letterPage{justify-content:flex-start;overflow-y:auto;padding-top:calc(32px + env(safe-area-inset-top,0px));padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+.big{font-family:'Great Vibes','Brush Script MT',cursive;font-size:clamp(46px,13vw,80px);margin:0 0 8px;color:var(--accent);line-height:1.1}
+.sub{font-style:italic;font-size:20px;margin:0 0 36px;opacity:.8}
+.emoji{font-size:64px;animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.btns{display:flex;gap:18px;justify-content:center;align-items:center}
+button{font-family:inherit;font-size:22px;font-weight:600;border:0;border-radius:999px;padding:14px 34px;cursor:pointer}
+#yes{background:var(--accent);color:#fff;box-shadow:0 8px 24px rgba(194,24,91,.4);animation:beat 1.6s infinite}
+#nope{background:transparent;color:var(--ink);border:2px solid var(--accent);transition:left .25s,top .25s}
+.letter{position:relative;max-width:520px;width:100%;background:var(--paper);color:var(--paper-ink);border-radius:18px;padding:36px 28px;text-align:left;box-shadow:0 20px 50px rgba(120,0,40,.3);border:1px solid rgba(194,24,91,.25)}
+.letter h2{font-family:'Great Vibes','Brush Script MT',cursive;font-size:44px;font-weight:400;margin:0 0 14px;color:var(--accent)}
+.letter p{font-size:21px;line-height:1.55;margin:0 0 14px}
+.sign{font-family:'Great Vibes','Brush Script MT',cursive;font-size:38px;color:var(--accent);margin-top:18px;text-align:right}
+.letter p,.letter h2,.sign{opacity:0;transform:translateY(10px);animation:in .9s forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.heart{position:fixed;bottom:-40px;pointer-events:none;z-index:5;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.mute{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:20;width:44px;height:44px;padding:0;font-size:20px;background:var(--paper);color:var(--accent);border:1px solid var(--accent);opacity:.85}
+</style>
+</head>
+<body>
+<button class="mute" id="mute" aria-label="Toggle music">🎵</button>
+<div class="page" id="askPage">
+  <div class="emoji">💗</div>
+  <h1 class="big">Don’t you love me?</h1>
+  <p class="sub">Think carefully… 🥺</p>
+  <div class="btns">
+    <button id="yes">Yes 💕</button>
+    <button id="nope">Nope</button>
+  </div>
+</div>
+
+<div class="page hide" id="letterPage">
+  <div class="letter" id="letter">
+    <h2>My love,</h2>
+    <p>Thank you for loving me. Truly. You make ordinary days feel soft and warm, and somehow you make me feel safe just by being you.</p>
+    <p>You are the best person in my life. The way you care, the way you listen, the way you stay, I never take any of it for granted.</p>
+    <p>I want you to stay with me forever. Through the good days, the silly days, and the hard ones too. I’ll choose you every single time.</p>
+    <p>Thank you for being you. I love you more than these words can ever say. 💖</p>
+    <div class="sign">Yours, always</div>
+  </div>
+</div>
+
+<script>
+const yes=document.getElementById('yes'),nope=document.getElementById('nope');
+const ask=document.getElementById('askPage'),letter=document.getElementById('letterPage');
+function hearts(n){
+  const set=['❤️','💖','💕','💗','💘'];
+  for(let i=0;i<n;i++){
+    setTimeout(()=>{
+      const h=document.createElement('div');h.className='heart';
+      h.textContent=set[Math.floor(Math.random()*set.length)];
+      h.style.left=Math.random()*100+'vw';
+      h.style.fontSize=(18+Math.random()*34)+'px';
+      h.style.animationDuration=(3+Math.random()*3)+'s';
+      document.body.appendChild(h);setTimeout(()=>h.remove(),6500);
+    },i*60);
+  }
+}
+function dodge(e){
+  if(e)e.preventDefault();
+  nope.style.position='fixed';
+  const w=nope.offsetWidth,h=nope.offsetHeight;
+  nope.style.left=Math.random()*(innerWidth-w-20)+10+'px';
+  nope.style.top=Math.random()*(innerHeight-h-20)+10+'px';
+}
+nope.addEventListener('pointerenter',dodge);
+nope.addEventListener('pointerdown',dodge);
+nope.addEventListener('click',dodge);
+yes.addEventListener('click',()=>{
+  document.body.classList.add('love');
+  hearts(70);
+  setTimeout(()=>hearts(50),1500);
+  setTimeout(()=>{
+    ask.classList.add('hide');
+    document.body.classList.remove('love');
+    letter.classList.remove('hide');
+    document.querySelectorAll('.letter h2,.letter p,.sign').forEach((el,i)=>el.style.animationDelay=(0.4+i*0.9)+'s');
+    hearts(30);
+  },3000);
+});
+// Soft music box lullaby (generated, no audio file needed)
+let ac,master,timer,step=0,muted=false;
+const chords=[
+ {b:130.81,a:[523.25,659.25,783.99,659.25]},
+ {b:174.61,a:[523.25,698.46,880,698.46]},
+ {b:110,a:[523.25,659.25,880,659.25]},
+ {b:98,a:[493.88,587.33,783.99,587.33]}
+];
+function pluck(f,t,v,type){
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(v,t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+1.4);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+1.5);
+}
+function tick(){
+  const c=chords[Math.floor(step/4)%chords.length],i=step%4,t=ac.currentTime+0.05;
+  pluck(c.a[i],t,0.12,'triangle');
+  if(i===0)pluck(c.b,t,0.16,'sine');
+  step++;
+}
+function startMusic(){
+  try{
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    master=ac.createGain();master.gain.value=0.7;
+    const d=ac.createDelay(),fb=ac.createGain();
+    d.delayTime.value=0.32;fb.gain.value=0.35;
+    master.connect(ac.destination);master.connect(d);d.connect(fb);fb.connect(d);d.connect(ac.destination);
+    tick();timer=setInterval(tick,480);
+  }catch(e){}
+}
+document.addEventListener('pointerdown',startMusic,{once:true});
+document.getElementById('mute').addEventListener('click',e=>{
+  e.stopPropagation();
+  if(!master)return;
+  muted=!muted;
+  master.gain.value=muted?0:0.7;
+  e.currentTarget.textContent=muted?'🔇':'🎵';
+});
+</script>
+</body>
+</html>
